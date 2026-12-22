@@ -31,35 +31,45 @@ Symbolic Math Utility is a web application that allows users to perform symbolic
 
 ### Clone the Repository
 ```bash
-git clone https://github.com/YusiferZendric/SymbolicMathUtility.git
+git clone https://github.com/adisingh396/SymbolicMathUtility.git
 cd SymbolicMathUtility
 ```
 
 ### Frontend Setup
 ```bash
 cd frontend
-npm install
+npm ci --legacy-peer-deps
 ```
 
 ### Backend Setup
+From the repository root in a second terminal, run
 ```bash
 cd backend
+python -m pip install -r requirements.txt
 python app.py
 ```
 
 ### Running the Frontend
+In the first terminal, from `frontend/`, run
 ```bash
-cd frontend
 npm start
 ```
 
 ### Access the Application
-Visit http://localhost:3000 in your browser.
+Visit http://localhost:3000 in your browser. The development server proxies
+`/compute` to Flask on port 5000.
+
+### Run the built app with Flask
+From `frontend/`, run `BUILD_PATH=../backend/static npm run build` in a POSIX shell.
+In PowerShell, set `$env:BUILD_PATH = '../backend/static'` and run `npm run build`.
+Start Flask as above and open http://127.0.0.1:5000. The frontend uses the same
+host as the API, so there is no separate React server to start.
 
 ### Usage
 - Enter the mathematical expression in the input field.  
 - Select the operation (Derivative, Integral, or Partial Derivative).  
-- If selecting a partial derivative, specify the variable.  
+- Derivatives and integrals use the only variable in the expression, or `x` for constants and multivariable expressions.
+- For partial derivatives, enter the exact variable name. In `X^2 + x`, choosing `X` gives `2*X` and choosing `x` gives `1`.
 - Click **"Compute"** to get the result.  
 - The result will be displayed along with the formatted mathematical notation.  
 

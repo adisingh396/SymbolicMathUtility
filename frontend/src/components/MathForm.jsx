@@ -46,7 +46,7 @@ function MathForm() {
         }
 
         try {
-            const response = await axios.post('http://localhost:5000/compute', {
+            const response = await axios.post('/compute', {
                 expression,
                 operation: opInput
             });
